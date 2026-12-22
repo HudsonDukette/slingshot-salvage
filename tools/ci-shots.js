@@ -9,8 +9,8 @@ const path = require('path');
 const GAME = 'file://' + path.join(__dirname, '..', 'game', 'index.html');
 const OUT = path.join(__dirname, '..', 'screenshots');
 
-// Test-only aim helper. It reads the real game state and returns a drag target (pointer position)
-// for the next launch using the game's own physics. The drags themselves are real mouse events.
+// Test-only aim helper. It reads the real game state and returns the pointer target (px, py) in
+// world units for the next launch, using the game's own physics. The drags are real mouse events.
 async function injectPlanner(page) {
   await page.evaluate(() => {
     window.__PLAN = function () {
@@ -79,9 +79,9 @@ async function injectPlanner(page) {
   async function planAndHold() {
     return page.evaluate(() => { const w = window.__SS.world; if (!w || !w.canAim || w.status !== 'flying') return null; w.held = true; const a = window.__PLAN(); if (!a) w.held = false; return a; });
   }
-  async function aimDrag(s) {
-    const a = await page.evaluate(([x, y]) => window.__SS.toClient(x, y), [s.x, s.y]);
-    const b = await page.evaluate(([x, y]) => window.__SS.toClient(x, y), [s.px, s.py]);
+  async function aimDrag(aim, ship) {
+    const a = await page.evaluate(([x, y]) => window.__SS.toClient(x, y), [ship.x, ship.y]);
+    const b = await page.evaluate(([x, y]) => window.__SS.toClient(x, y), [aim.px, aim.py]);
     await page.mouse.move(a.x, a.y);
     await page.mouse.down();
     await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 4 });
@@ -104,7 +104,8 @@ async function injectPlanner(page) {
   await waitReady();
   let st = await state();
   let aim = await planAndHold();
-  await aimDrag(aim);
+  if (!aim) throw new Error('planner found no aim for level 1');
+  await aimDrag(aim, st);
   await page.waitForTimeout(180);
   await shot('3-aim-preview.png');
   await page.mouse.up();
@@ -125,7 +126,7 @@ async function injectPlanner(page) {
     st = await state();
     aim = await planAndHold();
     if (!aim) break;
-    await aimDrag(aim);
+    await aimDrag(aim, st);
     await page.mouse.up();
     shots++;
     if (!flightShotDone) {
