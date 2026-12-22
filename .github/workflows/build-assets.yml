@@ -15,11 +15,48 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Test push rights
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Assemble game.js and drop temporary files
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          src = open('game/game.js', encoding='utf-8').read()
+          part2 = open('tools/game-part2.js', encoding='utf-8').read()
+          bad = "      ctx.globalAlpha = la;\n      ctx.fillStyle = p.color;\n      ctx.globalAlpha = 1;\n"
+          good = "      ctx.globalAlpha = la;\n      ctx.fillStyle = p.color;\n"
+          if bad in src:
+              src = src.replace(bad, good)
+          out = src + part2
+          if not out.rstrip().endswith('})();') or 'function frame(ts)' not in out or 'function kbDragFromAngle()' not in out:
+              print('game.js merge failed')
+              sys.exit(1)
+          open('game/game.js', 'w', encoding='utf-8', newline='\n').write(out)
+          os.remove('tools/game-part2.js')
+          if os.path.exists('.actions-test.txt'):
+              os.remove('.actions-test.txt')
+          PY
+          node --check game/game.js && echo "game.js syntax ok"
+      - name: Install Playwright and Chromium
+        working-directory: tools
+        run: |
+          npm init -y > /dev/null 2>&1
+          npm i playwright@1.49.1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Build the itch zip, cover image and screenshots
+        run: |
+          set -e
+          rm -f slingshot-salvage-itch.zip
+          (cd game && zip -q -r -X ../slingshot-salvage-itch.zip index.html style.css physics.js levels.js solver.js daily.js audio.js game.js)
+          mkdir -p screenshots
+          node tools/make-cover.js
+          node tools/ci-shots.js
+      - name: Commit the built files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          date -u > .actions-test.txt
-          git add .actions-test.txt
-          git commit -m "Test workflow push"
+          git add -A game tools/game-part2.js .actions-test.txt cover.png screenshots slingshot-salvage-itch.zip
+          git commit -m "Add itch zip, cover image and screenshots; finish game.js" || echo "Nothing to commit"
           git push
