@@ -38,6 +38,8 @@ jobs:
           cp /tmp/build.log build-log.txt 2>/dev/null || echo "no build log" > build-log.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A game tools/game-part2.js .actions-test.txt cover.png screenshots slingshot-salvage-itch.zip build-log.txt
+          git add -A game cover.png screenshots slingshot-salvage-itch.zip build-log.txt
+          if [ -f tools/game-part2.js ]; then git add -A tools/game-part2.js; fi
+          if [ -f .actions-test.txt ]; then git add -A .actions-test.txt; fi
           git commit -m "Build: itch zip, cover image and screenshots" || echo "Nothing to commit"
           git push
