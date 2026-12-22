@@ -4,6 +4,7 @@ A tiny 2D space arcade puzzle game. Pilot a scavenger ship with no engines: drag
 
 - **Play / buy:** on itch.io - add the page link here when it is live. The game runs in the browser.
 - **Price:** $2.99 USD suggested, or pay what you want with a $2.00 minimum.
+- **Version:** 1.1
 - **Engine:** none. Plain HTML, CSS and JavaScript. No build step.
 - **Art and sound:** all drawn and made in code (Canvas 2D and WebAudio). No external assets.
 
@@ -12,6 +13,7 @@ A tiny 2D space arcade puzzle game. Pilot a scavenger ship with no engines: drag
 - 24 hand-made levels (10 to 40 seconds each) with a par time and a 3-star rating
 - Daily seeded challenge: the same layout for everyone on the same date, with local best score and best time saved in the browser
 - Starmap level select, stars and total progress saved in localStorage
+- On-screen hint line with the current level name and your best score for it
 - Mouse, touch and keyboard controls, a pause menu, and a mute button that remembers
 - Works in desktop Chrome and Firefox, and on phones
 
