@@ -1,0 +1,24 @@
+name: Rebuild download zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild zip and commit it
+        run: |
+          cd game
+          zip -r -X ../slingshot-salvage-itch.zip index.html style.css physics.js levels.js solver.js daily.js audio.js game.js hint.js
+          cd ..
+          unzip -l slingshot-salvage-itch.zip
+          sha256sum slingshot-salvage-itch.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/rebuild-zip.yml
+          git add slingshot-salvage-itch.zip
+          git commit -m "Version 1.1: rebuild download zip"
+          git push origin main
