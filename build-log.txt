@@ -1,4 +1,5 @@
 ### python3 tools/merge-game.py
+game-part2.js already merged
 merge ok, game.js bytes: 50288
 exit=0
 ### node --check game/game.js
@@ -32,15 +33,15 @@ Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
 Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
 Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
 Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [221 kB]
-Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [235 kB]
-Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1042 kB]
-Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [232 kB]
-Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [818 kB]
-Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
-Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [731 kB]
-Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [154 kB]
-Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
-Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1042 kB]
+Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [235 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [232 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [818 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [731 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [154 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
 Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
 Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
 Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
@@ -48,7 +49,7 @@ Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Transla
 Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
 Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
 Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
-Fetched 6080 kB in 0s (12.2 MB/s)
+Fetched 6080 kB in 1s (10.9 MB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -128,7 +129,7 @@ Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encod
 Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
 Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
 Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
-Fetched 22.2 MB in 0s (47.4 MB/s)
+Fetched 22.2 MB in 0s (99.4 MB/s)
 Selecting previously unselected package fonts-ipafont-gothic.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214874 files and directories currently installed.)
 Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
@@ -239,8 +240,5 @@ exit=0
 cover.png written
 exit=0
 ### node tools/ci-shots.js
-ci-shots failed: mouse.move: Protocol error (Input.dispatchMouseEvent): Invalid parameters
-    at aimDrag (/home/runner/work/slingshot-salvage/slingshot-salvage/tools/ci-shots.js:85:22)
-    at /home/runner/work/slingshot-salvage/slingshot-salvage/async /home/runner/work/slingshot-salvage/slingshot-salvage/tools/ci-shots.js:107:3 {
-  name: 'Error'
-}
+screenshots written: 1-title.png, 2-starmap.png, 3-aim-preview.png, 4-flight.png, 5-level-complete.png
+exit=0
