@@ -1,0 +1,36 @@
+name: sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch, rebuild zip, push
+        run: |
+          set -euo pipefail
+          git apply --whitespace=nowarn .github/sync.patch.b64
+          rm -f .github/sync.patch.b64 .github/workflows/sync.yml
+          python3 - <<'PY'
+          import zipfile
+          names = ['index.html', 'game.js', 'levels.js', 'physics.js', 'solver.js', 'daily.js', 'hint.js', 'audio.js', 'style.css']
+          with zipfile.ZipFile('slingshot-salvage-itch.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+              for n in names:
+                  zi = zipfile.ZipInfo(n, date_time=(2026, 1, 1, 0, 0, 0))
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zi.external_attr = 0o644 << 16
+                  with open('game/' + n, 'rb') as f:
+                      z.writestr(zi, f.read())
+          PY
+          git config user.name "Hudson Dukette"
+          git config user.email "hudsoduk@gmail.com"
+          git add -A
+          git commit -m "Version 1.3: add level 26 Harbor Lights
+
+Keep the live level 25 (Last Light) unchanged, add Harbor Lights as level 26, and show 26 levels and 78 stars in the game. Rebuild slingshot-salvage-itch.zip with the 9 game files at the zip root.
+
+🤖 Generated with Freebuff
+Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git push origin HEAD:main
