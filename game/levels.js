@@ -1,4 +1,4 @@
-/* Slingshot Salvage - 24 hand-made levels.
+/* Slingshot Salvage - 26 hand-made levels.
    World size is 1280 x 720. A planet's pull is p.s / distance^2. */
 (function (root) {
   'use strict';
@@ -199,6 +199,22 @@
       rocks: [R(560, 70, 22), R(590, 650, 24), R(840, 150, 24)],
       debris: [D(700, 140, 70, 50), D(1120, 690, 0, -84)],
       scrap: [S(590, 170), S(590, 560), S(840, 250), S(1110, 560)]
+    },
+    {
+      name: 'Last Light', par: 16,
+      start: S(110, 360), dock: S(1160, 620),
+      planets: [P(430, 200, 66, 1.0, false), P(700, 480, 72, 1.05, true), P(980, 250, 60, 1.0, false)],
+      rocks: [R(560, 620, 24), R(860, 560, 22), R(300, 180, 26)],
+      debris: [D(640, 120, 90, 0), D(760, 300, 0, 78)],
+      scrap: [S(300, 620), S(700, 150), S(1040, 480)]
+    },
+    {
+      name: 'Harbor Lights', par: 24,
+      start: S(120, 360), dock: S(1160, 360),
+      planets: [P(430, 220, 56, 1.0, true), P(430, 520, 56, 1.0, true), P(850, 360, 72, 1.05, false)],
+      rocks: [R(640, 110, 24), R(640, 610, 24)],
+      debris: [D(650, 360, 84, 0)],
+      scrap: [S(250, 110), S(250, 610), S(640, 190), S(1070, 120)]
     }
   ];
 

@@ -135,14 +135,14 @@
     var ox = (cw - lw * scale) / 2;
     var oy = top + (ch - top - bottom - lh * scale) / 2;
     var nodes = [];
-    for (var i = 0; i < 24; i++) {
-      if (wide) {
-        var row = Math.floor(i / 6), col = i % 6;
-        nodes.push({ x: row % 2 === 0 ? 118 + col * 209 : 1162 - col * 209, y: 116 + row * 164 });
-      } else {
-        var r2 = Math.floor(i / 4), c2 = i % 4;
-        nodes.push({ x: r2 % 2 === 0 ? 102 + c2 * 172 : 618 - c2 * 172, y: 100 + r2 * 172 });
-      }
+    var n = LEVELS.length, cols = wide ? 6 : 4, rows = Math.ceil(n / cols);
+    var x0 = wide ? 118 : 102, x1 = wide ? 1162 : 618;
+    var y0 = wide ? 92 : 96, y1 = wide ? 632 : 1000;
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / cols), col = i % cols;
+      var nx = row % 2 === 0 ? x0 + col * (x1 - x0) / (cols - 1) : x1 - col * (x1 - x0) / (cols - 1);
+      var ny = rows > 1 ? y0 + row * (y1 - y0) / (rows - 1) : (y0 + y1) / 2;
+      nodes.push({ x: nx, y: ny });
     }
     return { wide: wide, lw: lw, lh: lh, scale: scale, ox: ox, oy: oy, nodes: nodes };
   }
@@ -211,17 +211,18 @@
     if (s === 'map') refreshMapChrome();
   }
   function refreshTitle() {
-    setText($('title-progress'), 'tp', totalStars() + ' / 72 stars');
+    var maxStars = LEVELS.length * 3;
+    setText($('title-progress'), 'tp', totalStars() + ' / ' + maxStars + ' stars');
     var idx = nextLevelIdx();
     var any = totalStars() > 0;
-    setText($('btn-play'), 'play', !any ? 'Play' : (totalStars() >= 72 ? 'Replay Levels' : 'Continue: Level ' + ('0' + (idx + 1)).slice(-2)));
+    setText($('btn-play'), 'play', !any ? 'Play' : (totalStars() >= maxStars ? 'Replay Levels' : 'Continue: Level ' + ('0' + (idx + 1)).slice(-2)));
     var dk = todayKey();
     var rec = save.daily[dk];
     $('daily-line').textContent = 'Daily ' + prettyDate(dk) + (rec ? '  ·  local best ' + rec.bestScore + ' pts, ' + rec.bestTime.toFixed(2) + 's' : '  ·  one layout for everyone today');
     updateMuteButtons();
   }
   function refreshMapChrome() {
-    setText($('map-stars'), 'ms', totalStars() + ' / 72 stars');
+    setText($('map-stars'), 'ms', totalStars() + ' / ' + (LEVELS.length * 3) + ' stars');
     $('map-hint').textContent = mapFlash > 0 ? (mapFlashOk ? 'Launching…' : 'Finish the level before it to unlock this one.') : 'Tap a light to play. Finish a level to unlock the next one.';
   }
   function updateMuteButtons() {
@@ -1089,7 +1090,7 @@
     }
     if (screen === 'map') {
       if (k === 'Escape') { e.preventDefault(); showTitle(); }
-      else if (k === 'ArrowRight' || k === 'ArrowDown') { mapSel = Math.min(23, mapSel + 1); Snd.ui(); e.preventDefault(); }
+      else if (k === 'ArrowRight' || k === 'ArrowDown') { mapSel = Math.min(LEVELS.length - 1, mapSel + 1); Snd.ui(); e.preventDefault(); }
       else if (k === 'ArrowLeft' || k === 'ArrowUp') { mapSel = Math.max(0, mapSel - 1); Snd.ui(); e.preventDefault(); }
       else if (k === 'Enter' || k === ' ') { e.preventDefault(); startFromMap(mapSel); }
       return;
