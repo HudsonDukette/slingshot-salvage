@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050a18">
+<title>Slingshot Salvage Demo</title>
+<meta name="description" content="Free browser demo of Slingshot Salvage: a tiny space puzzle. Play the first 3 levels, then get the full game with 26 levels and a daily challenge.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Slingshot Salvage play field"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <button id="btn-back" class="chip" aria-label="Back to level select">Map</button>
+      <div class="hud-title"><span id="hud-num">01</span> <span id="hud-name">First Toss</span></div>
+      <div class="hud-stats">
+        <div class="stat"><span class="lbl">Scrap</span><span id="hud-scrap" class="val">0/3</span></div>
+        <div class="stat"><span class="lbl">Time</span><span id="hud-time" class="val">0.0</span></div>
+        <div class="stat"><span class="lbl">Par</span><span id="hud-par" class="val">12s</span></div>
+      </div>
+      <div class="hud-btns">
+        <button id="btn-pause" class="chip">Pause</button>
+        <button id="btn-mute" class="chip">Sound: On</button>
+      </div>
+    </div>
+    <div class="howto" id="howto" aria-label="How to play">
+      <div><b>1</b> Drag back from your ship to aim.</div>
+      <div><b>2</b> Release to launch. Curve past planets.</div>
+      <div><b>3</b> Grab all scrap, then land on the dock.</div>
+    </div>
+    <div class="hud-hint" id="hud-hint" aria-live="polite"></div>
+  </div>
+
+  <!-- Title -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <div class="kicker">A TINY SPACE PUZZLE ARCADE</div>
+      <h1 class="logo"><span class="logo-1">SLINGSHOT</span><span class="logo-2">SALVAGE</span></h1>
+      <p class="tagline">Aim. Curve around gravity. Collect scrap. Land on the dock.</p>
+      <div class="menu">
+        <button id="btn-play" class="btn primary">Play</button>
+        <button id="btn-map" class="btn">Level Select</button>
+        <a id="btn-buy-title" class="btn" href="https://hudson-dukette.itch.io/slingshot-salvage" target="_blank" rel="noopener">Get the full game</a>
+      </div>
+      <div class="daily-line" id="daily-line"></div>
+      <div class="title-foot">
+        <span id="title-progress">0 / 78 stars</span>
+        <button id="btn-mute-title" class="chip">Sound: On</button>
+      </div>
+      <p class="tiny">Free demo: levels 1 to 3 of 26. Mouse, touch or keyboard.</p>
+    </div>
+  </section>
+
+  <!-- Level select map -->
+  <section id="screen-map" class="screen hidden">
+    <div class="map-top">
+      <button id="btn-map-back" class="chip">Back</button>
+      <div class="map-title">STARMAP</div>
+      <div class="map-stars" id="map-stars">0 / 78 stars</div>
+    </div>
+    <div class="map-hint" id="map-hint">Tap a light to play. Finish a level to unlock the next one.</div>
+  </section>
+
+  <!-- Demo end (shown after level 3) -->
+  <section id="screen-demo" class="screen hidden">
+    <div class="panel demo-panel">
+      <div class="panel-kicker">END OF DEMO</div>
+      <div class="panel-title">That's the demo</div>
+      <p class="demo-copy">You cleared levels 1 to 3. The full game has <b>26 hand-made levels</b> with new hazards, plus a <b>Daily Challenge</b> that gives every player the same layout each day.</p>
+      <div class="menu">
+        <a id="btn-buy" class="btn primary" href="https://hudson-dukette.itch.io/slingshot-salvage" target="_blank" rel="noopener">Get the full game</a>
+        <button id="btn-demo-again" class="btn">Play the demo again</button>
+        <button id="btn-demo-map" class="btn">Level Select</button>
+      </div>
+      <p class="demo-note">hudson-dukette.itch.io/slingshot-salvage</p>
+    </div>
+  </section>
+
+  <!-- Pause menu -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-kicker">PAUSED</div>
+      <div class="panel-title" id="pause-title">First Toss</div>
+      <div class="menu">
+        <button id="btn-resume" class="btn primary">Resume</button>
+        <button id="btn-restart" class="btn">Restart Level</button>
+        <button id="btn-pause-map" class="btn">Level Select</button>
+        <button id="btn-pause-mute" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="overlay-result" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-kicker" id="res-kicker">LEVEL COMPLETE</div>
+      <div class="panel-title" id="res-title">First Toss</div>
+      <div class="stars" id="res-stars" aria-label="Star rating">
+        <span class="star"></span><span class="star"></span><span class="star"></span>
+      </div>
+      <div class="res-grid">
+        <div><span>Time</span><b id="res-time">0.0s</b></div>
+        <div><span>Par</span><b id="res-par">12s</b></div>
+        <div><span>Score</span><b id="res-score">0</b></div>
+        <div><span id="res-best-lbl">Best</span><b id="res-best">0</b></div>
+      </div>
+      <div class="res-note" id="res-note"></div>
+      <div class="menu row">
+        <button id="btn-next" class="btn primary">Next Level</button>
+        <button id="btn-retry" class="btn">Retry</button>
+        <button id="btn-result-map" class="btn">Level Select</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="physics.js"></script>
+<script src="levels.js"></script>
+<script src="solver.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="hint.js"></script>
+</body>
+</html>
