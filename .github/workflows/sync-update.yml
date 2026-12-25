@@ -1,0 +1,70 @@
+name: sync-update
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply text changes
+        run: |
+          python3 - <<'PY'
+          import io
+          def edit(path, pairs):
+              s = io.open(path, encoding='utf-8', newline='').read()
+              for old, new in pairs:
+                  assert s.count(old) == 1, (path, old[:60])
+                  s = s.replace(old, new)
+              io.open(path, 'w', encoding='utf-8', newline='').write(s)
+          edit('PAGE.md', [
+              ('- Simple code-made sounds for launch, scrap, docking and crashing, plus a mute button that remembers\n',
+               '- Simple code-made sounds for launch, scrap, docking and crashing, plus a mute button that remembers\n- The game pauses by itself when the browser tab loses focus, so you do not lose a run\n'),
+              ('- **Release status:** Released. **Version:** 1.3.', '- **Release status:** Released. **Version:** 1.4.'),
+          ])
+          edit('PROMO.md', [
+              ('Slingshot Salvage - 24-level slingshot space puzzle', 'Slingshot Salvage - 26-level slingshot space puzzle'),
+          ])
+          edit('README.md', [
+              ('- **Version:** 1.3', '- **Version:** 1.4'),
+              ('- Mouse, touch and keyboard controls, a pause menu, and a mute button that remembers\n',
+               '- Mouse, touch and keyboard controls, a pause menu, a mute button that remembers, and an automatic pause when the tab loses focus\n'),
+          ])
+          edit('game/game.js', [
+              ('  // ---------- Launch ----------\n',
+               '  // Pause by itself when the window loses focus or the tab is hidden, so a run is not lost.\n  // setPaused() also releases any drag that is still held, so the ship waits for the player.\n  function autoPause() {\n    if (screen === \'play\' && world && !overlay && world.status === \'flying\') setPaused(true);\n  }\n  window.addEventListener(\'blur\', autoPause);\n  document.addEventListener(\'visibilitychange\', function () { if (document.hidden) autoPause(); });\n\n  // ---------- Launch ----------\n'),
+          ])
+          PY
+      - name: Regenerate cover
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node tools/make-cover.js
+      - name: Rebuild zip
+        run: |
+          rm -rf /tmp/z && mkdir -p /tmp/z
+          cp game/index.html game/game.js game/levels.js game/physics.js game/solver.js game/daily.js game/hint.js game/audio.js game/style.css /tmp/z/
+          touch -d '2026-01-01 00:00:00 UTC' /tmp/z/*
+          rm -f slingshot-salvage-itch.zip
+          (cd /tmp/z && zip -X -q "$GITHUB_WORKSPACE/slingshot-salvage-itch.zip" index.html game.js levels.js physics.js solver.js daily.js hint.js audio.js style.css)
+          unzip -l slingshot-salvage-itch.zip
+      - name: Commit and push
+        run: |
+          git config user.name "Hudson Dukette"
+          git config user.email "hudsoduk@gmail.com"
+          git add PAGE.md PROMO.md README.md game/game.js cover.png slingshot-salvage-itch.zip
+          git commit -m "Version 1.4: pause when the window loses focus"
+          git push
