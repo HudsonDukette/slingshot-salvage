@@ -332,6 +332,14 @@
     }
   }
 
+  // Pause by itself when the window loses focus or the tab is hidden, so a run is not lost.
+  // setPaused() also releases any drag that is still held, so the ship waits for the player.
+  function autoPause() {
+    if (screen === 'play' && world && !overlay && world.status === 'flying') setPaused(true);
+  }
+  window.addEventListener('blur', autoPause);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) autoPause(); });
+
   // ---------- Launch ----------
   function launchShip(vx, vy, power) {
     if (!world || world.status !== 'flying' || !world.canAim) return;

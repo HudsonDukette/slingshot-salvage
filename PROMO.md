@@ -58,7 +58,7 @@ Where: indie and web game Discord servers that have a dedicated channel such as 
 Rules to respect: post the link only in the allowed channel; no direct messages to members; no reposting the same message in several channels of the same server; ask for feedback, not just clicks.
 
 Caption:
-> **Slingshot Salvage - 24-level slingshot space puzzle, playable in the browser**
+> **Slingshot Salvage - 26-level slingshot space puzzle, playable in the browser**
 > Drag back from your ship, let gravity curve you around planets, collect scrap and dock. 10-40 seconds per level, three stars par times, daily seed challenge. Pay what you want ($2 min). Looking for people to try levels 5-12 and tell me if any shot feels unfair.
 
 ## 8. YouTube Shorts

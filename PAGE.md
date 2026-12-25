@@ -26,6 +26,7 @@ No install. No account. No ads. Play in your browser, on desktop or phone.
 - A dotted flight preview that shows where your shot will go before you let go
 - Planets with real pull, drifting debris and asteroids to dodge
 - Simple code-made sounds for launch, scrap, docking and crashing, plus a mute button that remembers
+- The game pauses by itself when the browser tab loses focus, so you do not lose a run
 - Mouse, touch and keyboard controls
 - Runs in desktop Chrome and Firefox, and on phones in portrait or landscape
 - Small, fast, plain HTML/CSS/JS. All art and sound are drawn and made in code
@@ -70,4 +71,4 @@ Slingshot Salvage is a tiny space puzzle game: drag your scavenger ship back, le
 - **Game file:** `slingshot-salvage-itch.zip`
 - **Embeds:** tick "This file will be played in the browser" and set the viewport to 1280 x 720. Tick "Mobile friendly" and "Fullscreen button".
 - **Genre:** Puzzle, Arcade. **Input:** Mouse, Keyboard, Touch.
-- **Release status:** Released. **Version:** 1.3.
+- **Release status:** Released. **Version:** 1.4.
