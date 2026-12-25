@@ -1,0 +1,51 @@
+name: demo-assets
+
+on:
+  push:
+    branches: [demo]
+    paths:
+      - '.github/workflows/demo-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: demo
+      - name: Fetch demo files and commit
+        run: |
+          set -euo pipefail
+          B=https://filebin.net/hudsondemo-95ee6b
+          mkdir -p demo/screenshots demo/tools
+          for pair in \
+            slingshot-salvage-demo.zip:demo/slingshot-salvage-demo.zip \
+            cover.png:demo/cover.png \
+            1-title.png:demo/screenshots/1-title.png \
+            2-aim-preview.png:demo/screenshots/2-aim-preview.png \
+            3-demo-end.png:demo/screenshots/3-demo-end.png \
+            PAGE.md:demo/PAGE.md \
+            audio.js:demo/audio.js \
+            game.js:demo/game.js \
+            hint.js:demo/hint.js \
+            index.html:demo/index.html \
+            levels.js:demo/levels.js \
+            physics.js:demo/physics.js \
+            solver.js:demo/solver.js \
+            style.css:demo/style.css \
+            cover.html:demo/tools/cover.html \
+            make-cover.js:demo/tools/make-cover.js \
+            test-demo.js:demo/tools/test-demo.js; do
+            src=${pair%%:*}; dst=${pair#*:}
+            curl -fsSL --retry 4 --retry-delay 3 "$B/$src" -o "$dst"
+          done
+          echo "4632720ee30166b2dc70f12b2a2233e993203a6d0c3b9ab11c77557a9036ae77  demo/slingshot-salvage-demo.zip" | sha256sum -c -
+          rm -f .github/workflows/demo-assets.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A demo .github
+          git commit -m "Add free demo folder: demo build, zip, cover, screenshots and page copy"
+          git push origin HEAD:demo
